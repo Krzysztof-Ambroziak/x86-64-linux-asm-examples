@@ -34,11 +34,11 @@ The program relies on the following Linux system calls:
 This program reads a string of characters (e.g., a multi-digit number) from standard input and reverses its order using an in-place swap algorithm. The implementation is highly optimized to minimize memory access.
 
 ### Computational Complexity
-The solution operates on the input string of length _m_ (number of characters read).
-|Metric               |Complexity|Description                                                                                                                                  |
-|---------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------|
-|Time&nbsp;Complexity |_O(m)_    |The program iterates exactly _m/2_ times, making the execution time linearly dependent on the input size _m_.                                |
-|Space&nbsp;Complexity|_O(1)_    |Memory usage is constant, defined by the fixed-size buffer (100 bytes) and a constant number of registers, independent of the input size _m_.|
+The solution operates on the input string of length $m$ (number of characters read).
+|Metric               |Complexity|Description|
+|---------------------|----------|-----------|
+|Time&nbsp;Complexity |$O(m)$    |The program iterates exactly $m/2$ times, making the execution time linearly dependent on the input size $m$.|
+|Space&nbsp;Complexity|$O(1)$    |Memory usage is constant, defined by the fixed-size buffer (100 bytes) and a constant number of registers, independent of the input size $m$.|
 
 ### System Calls Used
 The program relies on the following Linux system calls:
