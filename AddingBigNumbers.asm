@@ -54,7 +54,7 @@ _start:
 
     ; Ustawa wskaźniki na końce łańcuchów (po ostatniej cyfrze)
 _offsetsPreparing:
-    lea rsi, [sum + bufferMaxSize]     ; Wskaźnik wyniku
+    lea rsi, [numberA + bufferMaxSize] ; Wskaźnik wyniku
     mov rax, r9                        
     add rax, r8                        ; Wskaźnik dłuższej liczby
     mov rbx, r11
@@ -64,24 +64,24 @@ _offsetsPreparing:
     xor r12b, r12b                     ; R12 := przeniesienie (Carry)
 
 _mainLoop:
-    ; Konwertuje cyfry ASCII na reprezentacje bitowe  [ 39 ]
-    mov dil, [rax - 1]
-    add dil, [rbx - 1]
-    add dil, r12b
+    ; Konwertuje cyfry ASCII na reprezentacje bitowe
+    mov dl, [rax - 1]
+    add dl, [rbx - 1]
+    add dl, r12b
 
-    and dil, 0x1f                      ; Usuwa bitowy prefix z dodawania dwóch znaków ASCII (011x xxxx)
+    and dl, 0x1f                       ; Usuwa bitowy prefix z dodawania dwóch znaków ASCII (011x xxxx)
     xor r12b, r12b
 
     ; Jeśli A[i]+B[j]+Carry >= 10
-    cmp dil, 10
+    cmp dl, 10
     jc _digitOk
-    sub dil, 10
+    sub dl, 10
     mov r12b, 1
 
 _digitOk:
     ; Zapisuje wynik dodawania jako znak ASCII
-    or dil, 0x30
-    mov [rsi - 1], dil
+    or dl, 0x30
+    mov [rsi - 1], dl
 
     ; Przygotowuje wskaźniki do następnej iteracji
     dec rax
@@ -97,24 +97,24 @@ _digitOk:
 
 _remnantDigitLoop:
     ; Konwertuje cyfrę ASCII na reprezentację bitową
-    mov dil, [rax - 1]
-    add dil, r12b
+    mov dl, [rax - 1]
+    add dl, r12b
 
-    and dil, 0x0f                      ; Usuwa bitowy prefix z dodawania dwóch znaków ASCII (011x xxxx)
+    and dl, 0x0f                       ; Usuwa bitowy prefix z dodawania dwóch znaków ASCII (011x xxxx)
 
     ; Ustawia nową wartość dla przeniesienia
     xor r12b, r12b
 
     ; Jeśli A[i]+Carry >= 10
-    cmp dil, 10
+    cmp dl, 10
     jc _remnantDigitOk
-    sub dil, 10
+    sub dl, 10
     mov r12b, 1
 
 _remnantDigitOk:
     ; Zapisuje wynik dodawania jako znak ASCII
-    or dil, 0x30
-    mov [rsi - 1], dil
+    or dl, 0x30
+    mov [rsi - 1], dl
 
     ; Przygotowuje wskaźniki do następnej iteracji
     dec rax
@@ -152,4 +152,3 @@ segment readable
 segment readable writable
     numberA rb bufferMaxSize
     numberB rb bufferMaxSize
-    sum rb bufferMaxSize
